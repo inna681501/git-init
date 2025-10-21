@@ -1,0 +1,65 @@
+<Window x:Class="HorizonRuler.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Сферична лінійка до горизонту" Height="800" Width="1200"
+        FontFamily="Segoe UI" FontSize="14" Background="#FAFAFA">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="360"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- Панель параметрів -->
+    <StackPanel Grid.Column="0" Margin="16" VerticalAlignment="Top">
+      <TextBlock Text="Параметри" FontSize="20" FontWeight="Bold" Margin="0,0,0,8"/>
+
+      <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+        <TextBlock Text="Висота h (м):" Width="160" VerticalAlignment="Center"/>
+        <TextBox x:Name="TbHeight" Width="160" Text="200"/>
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+        <TextBlock Text="Рефракція:" Width="160" VerticalAlignment="Center"/>
+        <CheckBox x:Name="CbRefraction" IsChecked="True" Content="Стандартна (k=7/6)"/>
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+        <TextBlock Text="θ₀ (напрям погляду, град):" Width="160" VerticalAlignment="Center"/>
+        <ComboBox x:Name="CbTheta0" Width="160">
+          <ComboBoxItem Content="0" IsSelected="True"/>
+          <ComboBoxItem Content="15"/>
+          <ComboBoxItem Content="30"/>
+          <ComboBoxItem Content="45"/>
+        </ComboBox>
+      </StackPanel>
+
+      <TextBlock Text="Кути маркерів θ (град, через кому):" Margin="0,12,0,4"/>
+      <TextBox x:Name="TbAngles" AcceptsReturn="True" Height="100" Text="0, 60, 120, 180, 240, 300"/>
+
+      <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+        <TextBlock Text="Крок підписів (км):" Width="160" VerticalAlignment="Center"/>
+        <TextBox x:Name="TbTickKm" Width="160" Text="5"/>
+      </StackPanel>
+
+      <Button x:Name="BtnRender" Content="Намалювати" Margin="0,16,0,0" Height="40" Click="BtnRender_Click"/>
+
+      <Separator Margin="0,16,0,8"/>
+      <TextBlock Text="Довідка" FontWeight="Bold"/>
+      <TextBlock TextWrapping="Wrap" Margin="0,6,0,0">
+        Формула: s(θ) = Rmax · (1 + cos(θ − θ₀)) / 2.
+        Верхня лінія — без рефракції; нижня — зі стандартною (k = 7/6).
+      </TextBlock>
+    </StackPanel>
+
+    <!-- Полотно малювання -->
+    <ScrollViewer Grid.Column="1"
+                  HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto"
+                  Background="#FAFAFA">
+      <Canvas x:Name="CanvasPlot" Width="3000" Height="1200" Background="White"/>
+    </ScrollViewer>
+  </Grid>
+</Window>
